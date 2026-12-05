@@ -1,0 +1,11 @@
+{
+  "name": "ASW Subsurface Ambush",
+  "description": "Anti-submarine acoustic prosecution with hull and towed sonar arrays",
+  "tracks": [
+    { "trackId": "0001", "allegiance": "HST", "category": "SUB", "classification": "SSN Contact", "bearing": 35, "range": 18.2, "course": 215, "speed": 14, "altitudeMeters": -240, "sensorId": "HULL_SNR", "sensorSource": "HULL SONAR", "quality": 81 },
+    { "trackId": "0002", "allegiance": "HST", "category": "SUB", "classification": "UUV Autonomous", "bearing": 292, "range": 14.6, "course": 112, "speed": 6, "altitudeMeters": -120, "sensorId": "TOWED_SNR", "sensorSource": "TOWED SONAR", "quality": 72 },
+    { "trackId": "0003", "allegiance": "FRD", "category": "AIR", "classification": "ASW Helo MH-60R", "bearing": 40, "range": 21.0, "course": 40, "speed": 110, "altitudeMeters": 450, "sensorId": "AIR_RDR", "sensorSource": "AIR RDR + IFF", "quality": 97 },
+    { "trackId": "0004", "allegiance": "NEU", "category": "SRF", "classification": "Fishing Trawler", "bearing": 162, "range": 44.0, "course": 340, "speed": 7, "altitudeMeters": 0, "sensorId": "SURF_RDR", "sensorSource": "SURF RDR", "quality": 88 },
+    { "trackId": "0005", "allegiance": "HST", "category": "AIR", "classification": "MPA Shadow", "bearing": 310, "range": 78.0, "course": 140, "speed": 280, "altitudeMeters": 5500, "sensorId": "ESM", "sensorSource": "ESM + AIR RDR", "quality": 85 }
+  ]
+}

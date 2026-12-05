@@ -1,0 +1,89 @@
+@startuml architecture_components
+title Simulator — Component & Signal/Context Architecture
+
+skinparam componentStyle rectangle
+skinparam backgroundColor #0B1C30
+skinparam defaultFontColor #D3E4FE
+skinparam ArrowColor #6BD8CB
+
+package "QML Presentation Layer (Qt 5.12 / Controls 2.5)" {
+  [Main.qml] as MainQML
+  [RangeScaleBar.qml] as TopBar
+  [PPIScope.qml] as PPI
+  [StatusBar.qml] as StatusOverlay
+  [TargetDetails.qml] as TgtDet
+  [ScopeControls.qml] as BotBar
+  [TracksPanel / SensorsPanel / WeaponsPanel\nConfigPanel / ScenarioPanel / SignalPanel] as RailPanels
+  [OwnShipEditor.qml / ScenarioBuilder.qml] as Dialogs
+  [SensorsWeaponsPage.qml] as SWPage
+}
+
+package "Core Simulation Layer (C++)" {
+  [SimulationEngine] as SimEng
+  [SimulationClock] as Clock
+  [CoordinateEngine] as Coord
+  [RadarEngine] as Radar
+}
+
+package "Data Models (QAbstractListModel / QObject)" {
+  [OwnShipModel] as OwnMdl
+  [TrackModel] as TrkMdl
+  [SensorModel] as SnrMdl
+  [BearingModel] as BrgMdl
+  [WeaponModel] as WpnMdl
+}
+
+package "Configuration & Persistence" {
+  [SettingsManager\n(QSettings)] as Settings
+  [ConfigurationManager\n(JSON Scenarios & Validation)] as Config
+}
+
+package "Communications & Protocol Adapters" {
+  [NetworkManager\n(QUdpSocket / QTcpServer / QTcpSocket)] as NetMgr
+  [UdpReceiver / UdpSender] as UdpIO
+  [ProtocolManager] as ProtoMgr
+  [AsterixParser\n(CAT 048)] as Asterix
+  [NmeaParser\n($RATTM / $GPRMC)] as Nmea
+  [BinaryMessageParser\n(0xAE51 + CRC-16)] as Binary
+}
+
+MainQML --> TopBar
+MainQML --> PPI
+MainQML --> StatusOverlay
+MainQML --> RailPanels
+MainQML --> BotBar
+MainQML --> Dialogs
+MainQML --> SWPage
+RailPanels --> TgtDet
+
+TopBar --> SimEng : stepRange()
+BotBar --> SimEng : overlays / northUp / randomBehaviorEnabled / toggleSimRunning()
+PPI --> SimEng : selectTrack / selectBearing / selectOwnShip\nclearSelection / hitTestBearing / project*Px()
+TgtDet --> SimEng : toggleBallTab / interrogate / drop / setTrackBehavior
+RailPanels --> SimEng : plotBearing / loadPresetScenario / injectTrack
+SWPage --> Config : applySensorConfig / applyWeaponConfig / reset*
+
+SimEng *-- Clock
+SimEng *-- Radar
+SimEng *-- OwnMdl
+SimEng *-- TrkMdl
+SimEng *-- SnrMdl
+SimEng *-- BrgMdl
+SimEng *-- WpnMdl
+SimEng *-- Settings
+SimEng *-- Config
+SimEng *-- NetMgr
+SimEng *-- ProtoMgr
+
+SimEng ..> Coord : static geodetic & CPA/TCPA math
+Config --> SnrMdl
+Config --> WpnMdl
+NetMgr *-- UdpIO
+ProtoMgr --> NetMgr : rawPacketReceived / recordPacketProcessed
+ProtoMgr --> TrkMdl : upsertExternalTrack()
+ProtoMgr --> OwnMdl : setPosition / setCourse / setSpeed
+ProtoMgr ..> Asterix
+ProtoMgr ..> Nmea
+ProtoMgr ..> Binary
+
+@enduml

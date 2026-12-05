@@ -1,0 +1,171 @@
+@startuml class_diagram
+title Simulator — Class Diagram & Function Connections
+
+skinparam classAttributeIconSize 0
+
+class SimulationEngine {
+  - m_timer : QTimer
+  - m_elapsed : QElapsedTimer
+  - m_rangeExp : int
+  - m_maxRangeNM : double
+  - m_centeredTrackId : QString
+  - m_ownShipSelected : bool
+  - m_randomBehaviorEnabled : bool
+  --
+  + setRangeByExp(exp)
+  + stepRange(deltaExp)
+  + toggleSimRunning()
+  + setSimSpeed(speed)
+  + toggleBallTab(trackId)
+  + resetCenter()
+  + selectTrack(trackId)
+  + selectBearing(lobId)
+  + selectOwnShip()
+  + clearSelection()
+  + hitTestBearing(dxPx, dyPx, radius) : QVariantMap
+  + setTrackBehavior(trackId, mode)
+  + randomizeAllBehaviors()
+  + injectTrack(...) : QString
+  + applyOwnShipEdit(...) : QString
+  + scopeCenterOffsetPx(radius) : QPointF
+  + projectTrackPositionPx(idx, radius) : QPointF
+  + formatCursorBearingRange(dx, dy, radius) : QString
+  --
+  - onSimulationTick()
+  - recomputeAllTrackGeometries(dt)
+  - updateTrackBehaviorAI(t, ownLat, ownLon, dt)
+  --
+  <<signal>> frameUpdated()
+  <<signal>> scopeConfigChanged()
+  <<signal>> selectionChanged()
+  <<signal>> behaviorChanged()
+  <<signal>> scenarioChanged()
+}
+
+class SimulationClock {
+  - m_running : bool
+  - m_speedMultiplier : double
+  - m_currentUtc : QDateTime
+  + advance(realDtSeconds) : double
+  + setUtcFromString(utcText) : bool
+  <<signal>> runningChanged()
+  <<signal>> timeChanged()
+}
+
+class CoordinateEngine <<utility>> {
+  + {static} latLonToBearingRange(...)
+  + {static} bearingRangeToLatLon(...)
+  + {static} advanceLatLon(...)
+  + {static} computeCpaTcpa(...)
+  + {static} bearingRangeToScreen(...)
+  + {static} screenToBearingRange(...)
+  + {static} parseLatitude / parseLongitude(...)
+}
+
+class RadarEngine {
+  - m_sweepAngle : double
+  - m_radarGain : int
+  - m_seaClutter : int
+  - m_sonarSensitivity : int
+  + step(dt, activeTargets, selRangeNM) : bool
+  + evaluateDetectionQuality(rng, maxRng, acoustic, enabled) : int
+  <<signal>> diagnosticsUpdated()
+}
+
+class TrackModel {
+  - m_tracks : QVector<TrackItem>
+  - m_selectedTrackId : QString
+  + addTrack(item) : QString
+  + dropTrack(trackId) : bool
+  + interrogateTrack(trackId) : bool
+  + upsertExternalTrack(item) : bool
+  + notifyAllUpdated()
+  + getTrackAt(row) : QVariantMap
+  <<signal>> selectedTrackChanged()
+  <<signal>> countChanged()
+}
+
+class OwnShipModel {
+  - m_name : QString
+  - m_latitude : double
+  - m_longitude : double
+  - m_course : double
+  - m_speed : double
+  + advancePosition(dt)
+  + validateAndApply(...) : QString
+  <<signal>> ownShipChanged()
+}
+
+class SensorModel {
+  - m_sensors : QVector<SensorItem>
+  + toggleSensor(id)
+  + setSensorEnabled(id, enabled)
+  + validateAndApplyConfig(id, cfg) : QString
+  + resetDefaults(id) : bool
+  <<signal>> sensorToggled(id, enabled)
+}
+
+class BearingModel {
+  - m_bearings : QVector<BearingLineItem>
+  - m_intersections : QVariantList
+  - m_selectedBearingId : QString
+  + addBearing(...)
+  + removeBearingById(lobId) : bool
+  + recomputeIntersections(ownLat, ownLon)
+  <<signal>> bearingsChanged()
+  <<signal>> selectedBearingChanged()
+}
+
+class WeaponModel {
+  - m_weapons : QVector<WeaponItem>
+  + validateAndApplyConfig(id, cfg) : QString
+  + resetDefaults(id) : bool
+  <<signal>> weaponsChanged()
+}
+
+class ConfigurationManager {
+  + applySensorConfig(id, cfg) : QString
+  + applyWeaponConfig(id, cfg) : QString
+  + saveScenarioJson(name, desc, tracks) : bool
+  + loadScenarioJson(nameOrFile) : QVariantMap
+  + deleteScenarioJson(nameOrFile) : bool
+}
+
+class NetworkManager {
+  - m_udpReceiver : UdpReceiver*
+  - m_udpSender : UdpSender*
+  - m_tcpServer : QTcpServer*
+  - m_tcpClient : QTcpSocket*
+  + startUdp(port) : bool
+  + startTcpServer(port) : bool
+  + connectTcpClient(host, port) : bool
+  + sendUdp(payload, host, port)
+  + recordPacketProcessed(valid)
+  <<signal>> rawPacketReceived(data, tag)
+}
+
+class ProtocolManager {
+  + injectSyntheticPacket(proto)
+  + injectMalformedTestPacket()
+  + onRawPacketReceived(packet, tag)
+  <<signal>> trackUpdatedFromProtocol()
+}
+
+SimulationEngine *-- SimulationClock
+SimulationEngine *-- RadarEngine
+SimulationEngine *-- OwnShipModel
+SimulationEngine *-- TrackModel
+SimulationEngine *-- SensorModel
+SimulationEngine *-- BearingModel
+SimulationEngine *-- WeaponModel
+SimulationEngine *-- ConfigurationManager
+SimulationEngine *-- NetworkManager
+SimulationEngine *-- ProtocolManager
+SimulationEngine ..> CoordinateEngine
+ConfigurationManager --> SensorModel
+ConfigurationManager --> WeaponModel
+ProtocolManager --> NetworkManager
+ProtocolManager --> TrackModel
+ProtocolManager --> OwnShipModel
+
+@enduml

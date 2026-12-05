@@ -1,0 +1,50 @@
+@startuml simulation_tick_sequence
+title Simulation Tick, Threat AI & QML Render Loop (20 Hz)
+
+participant "QTimer (50 ms)" as Timer
+participant "SimulationEngine" as Sim
+participant "SimulationClock" as Clock
+participant "OwnShipModel" as Own
+participant "TrackModel" as Trk
+participant "CoordinateEngine" as Coord
+participant "SensorModel" as Snr
+participant "RadarEngine" as Radar
+participant "QML (PPIScope / TargetDetails)" as QML
+
+Timer -> Sim : timeout() -> onSimulationTick()
+Sim -> Clock : advance(realDt)
+alt clock running
+  Clock --> Sim : simDt = realDt * speedMultiplier
+  Sim -> Own : advancePosition(simDt)
+  Own -> Coord : advanceLatLon(lat, lon, crs, spd, simDt)
+  Sim -> Sim : recomputeAllTrackGeometries(simDt)
+
+  loop for each TrackItem t in TrackModel
+    Sim -> Sim : updateTrackBehaviorAI(t, ownLat, ownLon, simDt)
+    note right of Sim
+      AUTO / ATTACK -> INTERCEPT (lead pursuit + break-away < 3.5 NM)
+      ESCAPE -> EVADE (+-35 deg away + flank surge)
+      ANOMALY -> ZIG-ZAG / SURGE / EMCON
+      PATROL -> gentle +-20 deg cruise
+      Smoothly clamps turnRate (AIR 10, SUB 3.5, SRF 2.5 deg/s)
+    end note
+    Sim -> Coord : advanceLatLon(t.lat, t.lon, t.crs, t.spd, simDt)
+    Sim -> Coord : latLonToBearingRange(ownLat, ownLon, t.lat, t.lon)
+    Sim -> Coord : computeCpaTcpa(...)
+    Sim -> Snr : isSensorEnabled(t.sensorId) / sensorMaxRange()
+    Sim -> Radar : evaluateDetectionQuality(...)
+    note right of Sim
+      Updates TRACKING / COASTING / LOST
+      or EMCON temporary quality drop
+    end note
+  end
+
+  Sim -> Trk : notifyAllUpdated()
+  Sim -> Radar : step(simDt, visibleCount, selectedRangeNM)
+  Radar --> QML : diagnosticsUpdated()
+  Sim --> QML : frameUpdated() + behaviorChanged()
+  QML -> Sim : projectTrackPositionPx() / scopeCenterOffsetPx()
+  QML -> QML : Repaint trails, dial arrow, TargetSymbol & TargetVector
+end
+
+@enduml

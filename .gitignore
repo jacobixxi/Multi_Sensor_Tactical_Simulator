@@ -1,0 +1,31 @@
+# Build directories & qmake outputs
+build/
+Simulator/build/
+Makefile*
+.qmake.stash
+*.pro.user*
+
+# Compiled objects & generated Qt sources
+*.o
+*.obj
+*.a
+*.so
+moc_*.cpp
+moc_*.h
+moc_predefs.h
+qrc_*.cpp
+ui_*.h
+
+# Executables
+Simulator/Simulator
+Simulator/build/Simulator
+
+# Editor / OS temp files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local-only design assets
+Design/

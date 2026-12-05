@@ -1,0 +1,64 @@
+@startuml hooking_and_protocols_flow
+title Multi-Entity Hooking, Ball Tab & Protocol Ingestion Flow
+
+actor Operator
+participant "PPIScope.qml" as PPI
+participant "SimulationEngine" as Sim
+participant "TrackModel / BearingModel" as Models
+participant "TargetDetails.qml" as Det
+
+== 1. Multi-Entity Hooking & Double-Click Unhook ==
+Operator -> PPI : Click TargetSymbol
+PPI -> Sim : selectTrack(trackId)
+Sim -> Models : clear ownShipSelected & selectedBearingId\nset selectedTrackId = trackId
+Sim --> Det : selectionChanged() -> Show Track Details + AI bar
+
+Operator -> PPI : Click Bearing Line (within 10 px)
+PPI -> Sim : hitTestBearing(dx, dy, scopeRadius)
+alt hit.kind == "TRACK" (BRG_SNR)
+  PPI -> Sim : selectTrack(hit.id)
+else hit.kind == "LOB" (Manual AN/BRD-7)
+  PPI -> Sim : selectBearing(hit.id)
+  Sim -> Models : set selectedBearingId = hit.id
+  Sim --> Det : selectionChanged() -> Show Bearing Details + Drop LOB
+end
+
+Operator -> PPI : Click OwnShipMarker (or StatusBar card)
+PPI -> Sim : selectOwnShip()
+Sim --> Det : selectionChanged() -> Show Live Own Ship Telemetry
+
+Operator -> PPI : Double-Click Target / OwnShip / Scope / Table Row
+PPI -> Sim : clearSelection()
+Sim --> Det : selectionChanged() -> Clear Hook ("NO HOOK")
+
+== 2. Ball Tab Off-Centering ==
+Operator -> Det : Click "Ball Tab"
+Det -> Sim : toggleBallTab(trackId)
+Sim -> Sim : m_centeredTrackId = trackId
+Sim --> PPI : scopeConfigChanged() -> scopeCenterOffsetPx() shifts origin\nformatCursorBearingRange() stays Own-Ship-relative
+
+== 3. Network & Protocol Ingestion ==
+participant "UDP/TCP Socket" as Sock
+participant "NetworkManager" as Net
+participant "ProtocolManager" as Proto
+participant "Asterix / Nmea / Binary Parser" as Parser
+
+Sock -> Net : readyRead()
+Net -> Proto : rawPacketReceived(bytes, tag)
+alt starts with '$' or '!'
+  Proto -> Parser : NmeaParser::parseTtm / parseRmc (XOR checksum)
+else magic == 0xAE51
+  Proto -> Parser : BinaryMessageParser::decodeTrackFrame (CRC-16)
+else ASTERIX CAT 048
+  Proto -> Parser : AsterixParser::decodeCat048Block (BE + FSPEC)
+end
+
+alt valid packet
+  Proto -> Models : upsertExternalTrack() / update OwnShip
+  Proto -> Net : recordPacketProcessed(true)
+  Proto -> Sim : trackUpdatedFromProtocol() -> recomputeAllTrackGeometries(0)
+else malformed / checksum mismatch
+  Proto -> Net : recordPacketProcessed(false) -> droppedPacketCount++
+end
+
+@enduml

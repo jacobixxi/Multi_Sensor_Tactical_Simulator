@@ -1,0 +1,13 @@
+{
+  "name": "Littoral Surface & Air",
+  "description": "Multi-domain coastal surface, air, and subsurface surveillance scenario",
+  "tracks": [
+    { "trackId": "0001", "allegiance": "HST", "category": "SRF", "classification": "Frigate (FFG)", "bearing": 143, "range": 48.7, "course": 215, "speed": 18, "altitudeMeters": 0, "sensorId": "SURF_RDR", "sensorSource": "SURF RDR + ESM", "quality": 94 },
+    { "trackId": "0002", "allegiance": "HST", "category": "AIR", "classification": "Strike Fighter", "bearing": 316, "range": 62.1, "course": 136, "speed": 420, "altitudeMeters": 7315, "sensorId": "AIR_RDR", "sensorSource": "AIR RDR", "quality": 89 },
+    { "trackId": "0003", "allegiance": "FRD", "category": "AIR", "classification": "MPRA P-8A", "bearing": 52, "range": 34.0, "course": 85, "speed": 310, "altitudeMeters": 6400, "sensorId": "AIR_RDR", "sensorSource": "AIR RDR + IFF", "quality": 98 },
+    { "trackId": "0004", "allegiance": "UNK", "category": "SRF", "classification": "Merchant Tanker", "bearing": 245, "range": 58.4, "course": 190, "speed": 12, "altitudeMeters": 0, "sensorId": "SURF_RDR", "sensorSource": "SURF RDR", "quality": 82 },
+    { "trackId": "0005", "allegiance": "HST", "category": "SUB", "classification": "SSK Diesel-Elec", "bearing": 28, "range": 22.5, "course": 210, "speed": 8, "altitudeMeters": -180, "sensorId": "HULL_SNR", "sensorSource": "HULL SONAR", "quality": 76 },
+    { "trackId": "0006", "allegiance": "FRD", "category": "SRF", "classification": "Destroyer (DDG)", "bearing": 198, "range": 29.0, "course": 42, "speed": 19, "altitudeMeters": 0, "sensorId": "LINK16", "sensorSource": "SURF RDR + LINK", "quality": 99 },
+    { "trackId": "0007", "allegiance": "NEU", "category": "SRF", "classification": "Container Ship", "bearing": 218, "range": 54.0, "course": 95, "speed": 14, "altitudeMeters": 0, "sensorId": "SURF_RDR", "sensorSource": "SURF RDR + AIS", "quality": 96 }
+  ]
+}

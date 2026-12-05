@@ -1,0 +1,10 @@
+{
+  "name": "Strait Intercept Alpha",
+  "description": "Chokepoint transit with DF bearing-only emitters and neutral shipping",
+  "tracks": [
+    { "trackId": "0001", "allegiance": "HST", "category": "SRF", "classification": "FAC Missile Boat", "bearing": 74, "range": 26.0, "course": 250, "speed": 34, "altitudeMeters": 0, "sensorId": "SURF_RDR", "sensorSource": "SURF RDR", "quality": 92 },
+    { "trackId": "0002", "allegiance": "UNK", "category": "AIR", "classification": "Unidentified UAV", "bearing": 112, "range": 48.0, "course": 290, "speed": 145, "altitudeMeters": 3800, "sensorId": "BRG_SNR", "sensorSource": "BEARING DF", "quality": 78 },
+    { "trackId": "0003", "allegiance": "NEU", "category": "SRF", "classification": "LNG Carrier", "bearing": 190, "range": 33.5, "course": 15, "speed": 16, "altitudeMeters": 0, "sensorId": "LINK16", "sensorSource": "AIS / LINK 16", "quality": 98 },
+    { "trackId": "0004", "allegiance": "FRD", "category": "SRF", "classification": "Escort Corvette", "bearing": 335, "range": 19.5, "course": 42, "speed": 18, "altitudeMeters": 0, "sensorId": "LINK16", "sensorSource": "LINK 16", "quality": 99 }
+  ]
+}

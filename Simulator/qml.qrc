@@ -1,0 +1,30 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/styles/qmldir</file>
+        <file>qml/styles/Theme.qml</file>
+        <file>qml/styles/StyleConstants.qml</file>
+        <file>qml/components/PPIScope.qml</file>
+        <file>qml/components/TargetSymbol.qml</file>
+        <file>qml/components/OwnShipMarker.qml</file>
+        <file>qml/components/TargetVector.qml</file>
+        <file>qml/components/RangeRings.qml</file>
+        <file>qml/components/BearingLine.qml</file>
+        <file>qml/components/ScopeControls.qml</file>
+        <file>qml/components/RangeScaleBar.qml</file>
+        <file>qml/components/TargetDetails.qml</file>
+        <file>qml/components/StatusBar.qml</file>
+        <file>qml/panels/TracksPanel.qml</file>
+        <file>qml/panels/SensorsPanel.qml</file>
+        <file>qml/panels/WeaponsPanel.qml</file>
+        <file>qml/panels/ConfigPanel.qml</file>
+        <file>qml/panels/ScenarioPanel.qml</file>
+        <file>qml/panels/SignalPanel.qml</file>
+        <file>qml/dialogs/OwnShipEditor.qml</file>
+        <file>qml/dialogs/ScenarioBuilder.qml</file>
+        <file>qml/pages/SensorsWeaponsPage.qml</file>
+        <file>scenarios/littoral_surface_air.json</file>
+        <file>scenarios/asw_subsurface_ambush.json</file>
+        <file>scenarios/strait_intercept_alpha.json</file>
+    </qresource>
+</RCC>
