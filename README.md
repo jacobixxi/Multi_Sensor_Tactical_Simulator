@@ -28,17 +28,17 @@ Sim/
 
 ## UI Showcase & Screenshots
 
-### 1. Tactical PPI Scope (Dark Mode) & Track Hooking
+### 1. Tactical PPI Scope & Track Hooking
 360° tactical Plan Position Indicator showing geodetic-projected Air/Surface/Subsurface target symbols (`HOSTILE`, `FRIENDLY`, `UNKNOWN`, `NEUTRAL`), corner-bracket hook reticle on `TRK 0001`, and bearing LOB overlays.
 
 ![Tactical PPI Scope - Dark Mode](Simulator/docs/images/01_tactical_ppi_dark.png)
 
-### 2. Ball Tab Off-Center Tracking & Autonomous Threat AI
+### 2. Tracking & Autonomous Threat AI
 Off-center **Ball Tab** lock on `TRK 0002` with **Threat AI** active (`EMCON` tactical mode), range rings, and polar/cartesian grid overlays.
 
 ![Ball Tab & Threat AI](Simulator/docs/images/02_ball_tab_threat_ai.png)
 
-### 3. Multi-Sensor Channels & AN/BRD-7 Bearing Plotter
+### 3. Multi-Sensor Channels & Bearing Plotter
 7 simulated sensor channels (Air Radar, Surface Radar, Hull Sonar, Towed Sonar, ESM/Passive, AIS/Link 16, and Bearing/DF Sensor) paired with interactive LOB plotting and triangulation fixes.
 
 ![Sensors & Bearing Plotter](Simulator/docs/images/03_sensors_bearing_plotter.png)
@@ -53,8 +53,8 @@ Interactive scenario editor allowing runtime track injection, kinematics editing
 
 ![Scenario Builder Modal](Simulator/docs/images/05_scenario_builder_modal.png)
 
-### 6. Full-Page 20:80 Sensors & Weapons Configurator
-Dedicated split-pane configuration view for detailed parameter editing across simulated sensor channels (e.g., `AN/BRD-7`) and launcher systems (`Mk 41 VLS`, `RGM-84`, `Mk 45`, `Mk 32`, `Phalanx CIWS`).
+### 6. Sensors & Weapons Configurator
+Dedicated split-pane configuration view for detailed parameter editing across simulated sensor channels and launcher systems.
 
 ![Sensors & Weapons Configurator](Simulator/docs/images/06_sensors_weapons_configurator.png)
 
